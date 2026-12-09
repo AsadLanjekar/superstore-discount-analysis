@@ -18,7 +18,7 @@ Across 9,994 line items (total sales: 2,297,200.86; total profit: 286,397.02; ov
 
 ## Method
 
-- **Validation (`notebooks/01_validation_and_feature_engineering.ipynb`)**: Checked the 9,994 line items and 21 original columns in Python (Pandas, NumPy). Confirmed 0 missing values, 0 exact duplicate rows, and 0 invalid dates (`NaT`) after converting `Order Date` and `Ship Date` to `datetime64[ns]`.
+- **Validation (`notebooks/Super_store_data_analysis.ipynb`)**: Checked the 9,994 line items and 21 original columns in Python (Pandas, NumPy). Confirmed 0 missing values, 0 exact duplicate rows, and 0 invalid dates (`NaT`) after converting `Order Date` and `Ship Date` to `datetime64[ns]`.
 - **Feature engineering**: Created `Discount_Tier` via `np.select` (`0% (No Discount)`, `1% - 20% (Low/Moderate)`, `21% - 40% (High)`, `> 40% (Heavy)`), `Shipping_Days`, `Above_20_Pct`, and cap-at-20% simulation columns (`List_Sales`, `Cost`, `Sim_Discount_Cap20`, `Sim_Sales_Cap20`, `Sim_Profit_Cap20`, `Over20_Loss_Dollars`).
 - **DAX measures (`powerbi/dax_measures.md`)**: Computed aggregate margin (`sum(Profit) / sum(Sales)`), >20% discount sales and profit, share of line items >20%, and cap-at-20% upside.
 - **Demand-retention scenario slider**: A Power BI parameter (`[Demand Retained Value]`, 0% to 100%) scales the simulated upside from capping discounts at 20%, producing a scenario range from **135,376.06** (0% demand retained) to **219,190.99** (100% demand retained).
@@ -44,7 +44,7 @@ superstore-discount-analysis/
       README.md
     processed/
   notebooks/
-    01_validation_and_feature_engineering.ipynb
+    Super_store_data_analysis.ipynb
   powerbi/
     dax_measures.md
 ```
@@ -56,7 +56,7 @@ superstore-discount-analysis/
    pip install -r requirements.txt
    ```
 2. Obtain the public Superstore sample CSV from the dataset source and place it at `data/raw/Superstore.csv`.
-3. Open and run all cells in `notebooks/01_validation_and_feature_engineering.ipynb` to validate the data, verify summary numbers, and export `data/processed/superstore_cleaned.csv`.
+3. Open and run `notebooks/Super_store_data_analysis.ipynb` to validate the data, verify summary numbers, and export `superstore_cleaned.csv`.
 4. Use the DAX measures documented in `powerbi/dax_measures.md` if rebuilding the report in Power BI Desktop.
 
 ## Data source and license

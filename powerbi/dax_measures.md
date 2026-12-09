@@ -1,6 +1,6 @@
 # Power BI DAX Measures
 
-All measures reference the `'superstore_cleaned'` table exported by `notebooks/01_validation_and_feature_engineering.ipynb`.
+All measures reference the `'superstore_cleaned'` table exported by `notebooks/Super_store_data_analysis.ipynb`.
 
 ## Base and Simulation Measures
 
