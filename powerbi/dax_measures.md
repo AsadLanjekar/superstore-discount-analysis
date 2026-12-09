@@ -2,34 +2,34 @@
 
 All measures reference the `'superstore_cleaned'` table exported by `notebooks/01_validation_and_feature_engineering.ipynb`.
 
-## Base and Simulation Measures (To Be Added)
+## Base and Simulation Measures
 
 ### Total Sales
 Purpose: Total sales revenue across all selected line items.
 
 ```dax
-// [PASTE YOUR DAX FOR Total Sales HERE]
+Total Sales = SUM('superstore_cleaned'[Sales])
 ```
 
 ### Total Profit
 Purpose: Total profit across all selected line items.
 
 ```dax
-// [PASTE YOUR DAX FOR Total Profit HERE]
+Total Profit = SUM('superstore_cleaned'[Profit])
 ```
 
 ### Profit Margin in %
 Purpose: Aggregate profit margin computed as total profit divided by total sales.
 
 ```dax
-// [PASTE YOUR DAX FOR Profit Margin in % HERE]
+Profit Margin in % = DIVIDE([Total Profit], [Total Sales], 0)
 ```
 
 ### Simulated Profit (Cap 20%)
 Purpose: Total simulated profit when discounts above 20% are capped at 20%.
 
 ```dax
-// [PASTE YOUR DAX FOR Simulated Profit (Cap 20%) HERE]
+Simulated Profit (Cap 20%) = SUM('superstore_cleaned'[Sim_Profit_Cap20])
 ```
 
 ## Over-20% Discount and Scenario Measures

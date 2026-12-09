@@ -2,8 +2,6 @@
 
 At what discount level does discounting stop supporting healthy margins and start destroying profit, and which sub-categories, states, and products drive the losses?
 
-![Superstore Discount Dashboard](images/dashboard.png)
-
 ## Key findings
 
 Across 9,994 line items (total sales: 2,297,200.86; total profit: 286,397.02; overall margin: 12.47%), profit margin turns negative once discounts exceed 20%:
@@ -48,10 +46,7 @@ superstore-discount-analysis/
   notebooks/
     01_validation_and_feature_engineering.ipynb
   powerbi/
-    discount_dashboard.pbix
     dax_measures.md
-  images/
-    dashboard.png
 ```
 
 ## How to reproduce
@@ -62,11 +57,11 @@ superstore-discount-analysis/
    ```
 2. Obtain the public Superstore sample CSV from the dataset source and place it at `data/raw/Superstore.csv`.
 3. Open and run all cells in `notebooks/01_validation_and_feature_engineering.ipynb` to validate the data, verify summary numbers, and export `data/processed/superstore_cleaned.csv`.
-4. Open `powerbi/discount_dashboard.pbix` in Power BI Desktop (GitHub cannot preview `.pbix` files) and point the data source to `data/processed/superstore_cleaned.csv`.
+4. Use the DAX measures documented in `powerbi/dax_measures.md` if rebuilding the report in Power BI Desktop.
 
 ## Data source and license
 
-- **Source**: Public Superstore sample dataset (9,994 line items, 21 columns). [Add original dataset URL here]
+- **Source**: Public Superstore sample dataset (9,994 line items, 21 columns) via [Kaggle (`danishmubashar/superstore-sales-profit-discount-predict`)](https://www.kaggle.com/code/danishmubashar/superstore-sales-profit-discount-predict).
 - **License and redistribution**: The raw and processed CSV files are not redistributed in this repository because redistribution rights for the dataset are not confirmed/granted. Check the source page for license terms.
 - **Code license**: The code and documentation in this repository are licensed under the MIT License (`LICENSE`).
 
